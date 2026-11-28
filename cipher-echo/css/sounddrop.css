@@ -112,3 +112,26 @@ html.fx body {
 .footer { border-top: 1px solid var(--rule-soft); }
 .footer-title b { color: var(--sd-blue); }
 .hud-a { display: none; }   /* the kicker below already says this */
+
+/* ---------- larger, easier-to-read text (laptops) ---------- */
+@media (min-width: 981px) {
+  .subnav a { font-size: 17px; padding: 9px 20px; }
+  .subnav a .mono { font-size: 13.5px; }
+  .fx-kicker { font-size: 16px; }
+  .fx-sub { font-size: 20px; }
+  .hud-line { font-size: 15px; opacity: 1; }
+  .lock-tag { font-size: 14px; }
+  .exh { font-size: 13.5px; opacity: 1; }
+  .ex-hint { font-size: 14px; }
+  .ex-index li { font-size: 18.5px; padding: 5px 0; }
+  .ex-index li::before { font-size: 14px; width: 28px; }
+  .ex-num { font-size: 14px; }
+  .ex-card h3 { font-size: 30px; }
+  .ex-card p { font-size: 18px; }
+  .ex-dl div { grid-template-columns: 124px minmax(0, 1fr); padding: 9px 0; }
+  .ex-dl dt { font-size: 13.5px; }
+  .ex-dl dd { font-size: 17px; }
+  .spec-label { font-size: 17px; }
+  .rail-t { font-size: 16px; }
+  .rail-n { font-size: 14px; }
+}
