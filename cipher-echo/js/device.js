@@ -448,9 +448,9 @@
   const devEl = $('ex-device');
   const cam = { z: 32, s: 0.64, ax: 58, az: -36 }, tgt = { z: 32, s: 0.64 };
   let lastActive = null, camRun = false;
-  function baseScale() { return innerWidth < 560 ? 0.42 : innerWidth < 980 ? 0.5 : 0.62; }
+  function baseScale() { return innerWidth < 560 ? 0.42 : innerWidth < 980 ? 0.5 : 0.82; }
   function applyCam() {
-    devEl.style.transform = 'translateY(6px) scale3d(' + cam.s.toFixed(3) + ',' + cam.s.toFixed(3) + ',' + cam.s.toFixed(3) + ')';
+    devEl.style.transform = 'translateY(' + (innerWidth < 980 ? 6 : -34) + 'px) scale3d(' + cam.s.toFixed(3) + ',' + cam.s.toFixed(3) + ',' + cam.s.toFixed(3) + ')';
     exCam.style.transform = 'rotateX(' + cam.ax.toFixed(2) + 'deg) rotateZ(' + cam.az.toFixed(2) + 'deg) translateZ(' + (-cam.z * cam.s).toFixed(1) + 'px)';
     drawCallouts(lastActive);
   }
@@ -473,7 +473,7 @@
     if (active >= 0) {
       const L = LAYERS[active];
       tgt.z = L.z + L.ex * gap + 18 + (active === 3 ? 30 : 8);
-      tgt.s = baseScale() * 1.65;
+      tgt.s = baseScale() * (innerWidth < 980 ? 1.65 : 1.25);
     } else {
       tgt.z = 32 + sep * 0.2 * gap; tgt.s = baseScale();
     }
