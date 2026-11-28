@@ -2,7 +2,7 @@
 // Network first: when online the newest version loads and a copy is saved;
 // when offline (airplane mode) the saved copy is used. "no-cache" asks the
 // server whether a file changed, so a new version shows on the next load.
-const CACHE = "sounddrop-v7";                    // change the name to replace old saved copies
+const CACHE = "sounddrop-v8";                    // change the name to replace old saved copies
 const FILES = ["./", "./index.html", "./style.css", "./future.css", "./bootstrap.min.css", "./app.js", "./modem.js", "./icon.svg",
   "./manifest.webmanifest", "./fonts/space-grotesk.woff2", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
@@ -22,7 +22,9 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  const key = req.mode === "navigate" ? "./index.html" : req;      // every page load is index.html
+  const url = new URL(req.url), home = new URL("./", self.registration.scope).pathname;
+  const isApp = req.mode === "navigate" && (url.pathname === home || url.pathname === home + "index.html");
+  const key = isApp ? "./index.html" : req;                     // the app itself is always index.html
   event.respondWith(
     fetch(req.mode === "navigate" ? new Request(req.url, { cache: "no-cache" }) : new Request(req, { cache: "no-cache" }))
       .then((res) => {

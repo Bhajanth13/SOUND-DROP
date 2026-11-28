@@ -19,7 +19,7 @@ Bhajanth V (2RUA26CSE0021), B.Tech CSE, Section A. Guide: Soujanya K V.
 - **Receive** with automatic mode detection, signal strength and an inbox
 - **Works offline and installs as an app** (Service Worker + web app manifest)
 - Compact Bootstrap layout: Home, Send and Receive each fit on one phone screen, light and dark mode
-- **Future enhancements** page: encrypted messages over sound (working in our Cipher Forge project) and Cipher Echo, a radio-free acoustic communicator (concept, not built)
+- **Future enhancements** page: encrypted messages over sound (working in our Cipher Forge project) and Cipher Echo, a radio-free acoustic communicator (concept, not built), each with its own visual page
 
 ## Built with as little JavaScript as possible
 
@@ -43,6 +43,7 @@ There is no framework and no build step: GitHub Pages serves these files exactly
 | `bootstrap.min.css` | Bootstrap 5.3.3, kept in the project so the app also works offline. |
 | `modem.js` | **The sound engine.** Tone settings, CRC-16, `encode()` / `transmit()` (sender), the detector, the FFT in an AudioWorklet, `decodeFrame()` / `createReceiver()` (receiver), and `pack()` / `unpack()` for the two message formats. |
 | `future.css` | The Future enhancements page: Send it by sound (the five-layer message journey) and Cipher Echo (3D device, take-it-apart view, range by mode, petal bloom), all with CSS only. |
+| `cipher-echo/` | The Cipher Echo page (future enhancement 02), copied from our Cipher Forge project and adapted to SoundDrop: 3D exploded view, cross-section, range map and petal bloom. It has its own CSS, fonts and JavaScript, used only on this page. |
 | `app.js` | Connects the page to the sound engine: size meter, sending and its progress, listening, status, the received message and the inbox; registers the Service Worker. |
 | `sw.js` | Service Worker: saves the app's files so it opens offline. |
 | `manifest.webmanifest` | App name, icons and colours, so the site can be installed like an app. |
