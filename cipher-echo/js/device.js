@@ -511,6 +511,7 @@
      ========================================================= */
   (function () {
     const svg = $('xsec');
+    if (!svg) return;   // SoundDrop: the cross-section is not shown on this page
     const SX = 16, SY = 28, X0 = 50, Y0 = 40;
     const X = function (mm) { return X0 + mm * SX; }, Y = function (mm) { return Y0 + mm * SY; };
     const rect = function (r) { return '<rect x="' + X(r[0]).toFixed(1) + '" y="' + Y(r[1]).toFixed(1) + '" width="' + (r[2] * SX).toFixed(1) + '" height="' + (r[3] * SY).toFixed(1) + '" rx="' + (r[4] || 0) + '"/>'; };
