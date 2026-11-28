@@ -194,9 +194,52 @@ body.listening .sd-orb .ring:nth-child(3) { animation-delay: 1.4s; }
 .sd-empty { display: flex; align-items: center; gap: 10px; }
 .sd-empty svg { flex: none; color: var(--sd-blue); }
 
+/* ---------- Send and Receive: page headers ---------- */
+.sd-head { display: flex; align-items: center; gap: 12px; }
+.sd-icon { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #2f5bea, #5b7dff); box-shadow: 0 8px 20px var(--sd-glow); transition: background .3s; }
+#send-form:has(#modesilent:checked) .sd-icon { background: linear-gradient(135deg, #b8740c, #f2b64c); box-shadow: 0 8px 20px rgba(201, 132, 18, .35); }
+body.listening #receive .sd-icon { background: linear-gradient(135deg, #c62f3f, #ef5a68); box-shadow: 0 8px 20px rgba(220, 53, 69, .35); }
+
+/* Send: the panel takes the colour of the chosen mode */
+.sd-panel { border-top: 4px solid var(--sd-blue); transition: border-color .3s; }
+#send-form:has(#modesilent:checked) .sd-panel { border-top-color: var(--sd-amber); }
+.sd-seg .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.form-label { font-weight: 600; color: var(--sd-ink); }
+/* while a message is playing the button shows moving stripes */
+#send-btn.btn-danger { background-image: repeating-linear-gradient(-45deg, #c62f3f 0 14px, #d9404f 14px 28px); background-size: 40px 40px; animation: sd-stripes 1s linear infinite; border-color: transparent; }
+@keyframes sd-stripes { to { background-position: 40px 0; } }
+.sd-sendbar { background: transparent; }
+#send-form:has(#modesilent:checked) .form-range::-webkit-slider-thumb { background: var(--sd-amber); }
+#send-form:has(#modesilent:checked) .form-range::-moz-range-thumb { background: var(--sd-amber); }
+#send-form:has(#modesilent:checked) .progress-bar { background-image: linear-gradient(90deg, #b8740c, #f2b64c); }
+
+/* Receive: a dark stage for the Listen button */
+.sd-stage { color: #fff; border: 0; background: radial-gradient(240px 160px at 50% 38%, rgba(91, 125, 255, .45), transparent 70%), linear-gradient(160deg, #14203a 0%, #1b2c5c 100%); box-shadow: 0 16px 40px rgba(20, 32, 58, .28); }
+.sd-stage #signal { color: rgba(255, 255, 255, .7) !important; }
+.sd-stage .sd-orb .ring { border-color: #9db2ff; }
+.sd-bands { display: flex; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.sd-bands span { font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: rgba(108, 140, 255, .2); color: #c9d5ff; }
+.sd-bands span.s { background: rgba(242, 182, 76, .18); color: #f6cd80; }
+.sd-stage .alert { text-align: left; }
+
+/* the result card shows what is happening */
+.sd-result { transition: border-color .3s, box-shadow .3s; }
+.sd-empty-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--sd-blue-soft); color: var(--sd-blue); }
+.sd-result:has(#tone-count) { border-color: var(--sd-blue); box-shadow: 0 0 0 4px var(--sd-blue-soft); }
+.sd-result:has(.badge.text-bg-success) { border-color: rgba(25, 135, 84, .6); box-shadow: 0 0 0 4px rgba(25, 135, 84, .12); animation: sd-pop .4s ease; }
+.sd-result:has(.text-danger) { border-color: rgba(220, 53, 69, .6); box-shadow: 0 0 0 4px rgba(220, 53, 69, .1); }
+@keyframes sd-pop { from { transform: scale(.97); } }
+.sd-result .badge { border-radius: 99px; padding: .4em .8em; }
+
+/* inbox */
+.sd-count { font: 700 .75rem "Space Grotesk", system-ui, sans-serif; min-width: 24px; padding: 2px 8px; border-radius: 99px; background: var(--sd-blue-soft); color: var(--sd-blue); text-align: center; }
+.sd-inbox .list-group-item { background: transparent; border-color: var(--sd-line); }
+.sd-inbox .list-group-item > span:first-child { position: relative; padding-left: 14px; }
+.sd-inbox .list-group-item > span:first-child::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--sd-blue); }
+
 /* ---------- motion off for people who ask for less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .sd-eq i, body.listening .sd-orb .ring, .page:target { animation: none; }
+  .sd-eq i, body.listening .sd-orb .ring, .page:target, #send-btn.btn-danger, .sd-result { animation: none; }
   .btn-primary { transition: none; }
 }
 
@@ -209,5 +252,7 @@ body.listening .sd-orb .ring:nth-child(3) { animation-delay: 1.4s; }
   .sd-steps { grid-template-columns: repeat(4, 1fr); gap: 6px; } .sd-steps li { flex-direction: column; align-items: center; text-align: center; gap: 3px; } .sd-steps small { display: none; }
   .sd-mode { padding: 8px 10px; } .sd-mode .small { display: none; } .sd-mode svg { margin: 2px 0 0; }
   .sd-install { padding: 8px 10px; font-size: .8rem; }
+  .sd-head p { display: none; } .sd-icon { width: 34px; height: 34px; border-radius: 11px; } .sd-icon svg { width: 18px; height: 18px; }
+  .sd-bands { display: none; }
 }
 @media (max-height: 700px) { .sd-orb { width: 120px; height: 120px; } .sd-listen { width: 84px; height: 84px; font-size: 1.05rem; } .sd-hero { padding: 16px 16px 14px; } }
