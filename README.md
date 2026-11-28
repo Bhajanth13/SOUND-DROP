@@ -38,13 +38,14 @@ There is no framework and no build step: GitHub Pages serves these files exactly
 | File | What it does |
 |---|---|
 | `index.html` | The whole app: navbar, the Home, Send and Receive sections, the Send form with its HTML5 checks, and templates for a received message. |
-| `style.css` | The few styles added to Bootstrap: accent colour, page switching with `:target`, format and mode switching with `:has()`, round Listen button, small-screen rules. |
+| `style.css` | The look added to Bootstrap: light and dark colours, the hero with sound bars, the numbered steps, the Audible and Silent cards, the Listen button with sound rings, page switching with `:target`, format and mode switching with `:has()`, small-screen rules. |
 | `bootstrap.min.css` | Bootstrap 5.3.3, kept in the project so the app also works offline. |
 | `modem.js` | **The sound engine.** Tone settings, CRC-16, `encode()` / `transmit()` (sender), the detector, the FFT in an AudioWorklet, `decodeFrame()` / `createReceiver()` (receiver), and `pack()` / `unpack()` for the two message formats. |
 | `app.js` | Connects the page to the sound engine: size meter, sending and its progress, listening, status, the received message and the inbox; registers the Service Worker. |
 | `sw.js` | Service Worker: saves the app's files so it opens offline. |
 | `manifest.webmanifest` | App name, icons and colours, so the site can be installed like an app. |
 | `icon.svg`, `icons/` | The logo and the app icons (192 px, 512 px, iPhone). |
+| `fonts/` | Space Grotesk, the heading font, saved in the project so it also shows offline (SIL Open Font License, `OFL.txt`). |
 | `.nojekyll` | Tells GitHub Pages to serve the files exactly as they are. |
 
 ## Run it locally
