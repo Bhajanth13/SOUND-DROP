@@ -86,7 +86,8 @@ main:not(:has(.page:target)) #home { display: flex; }
 body:not(:has(.page:target)) .nav-link[href="#home"],
 body:has(#home:target) .nav-link[href="#home"],
 body:has(#send:target) .nav-link[href="#send"],
-body:has(#receive:target) .nav-link[href="#receive"] { color: var(--sd-blue); background: var(--sd-blue-soft); font-weight: 600; }
+body:has(#receive:target) .nav-link[href="#receive"],
+body:has(#future:target) .nav-link[href="#future"] { color: var(--sd-blue); background: var(--sd-blue-soft); font-weight: 600; }
 
 /* green dot next to Receive while the microphone is on (app.js sets body.listening) */
 .sd-dot { display: none; width: 8px; height: 8px; margin-left: 4px; border-radius: 50%; background: var(--bs-success); vertical-align: middle; box-shadow: 0 0 0 3px rgba(25, 135, 84, .25); }
@@ -237,6 +238,32 @@ body.listening #receive .sd-icon { background: linear-gradient(135deg, #c62f3f, 
 .sd-inbox .list-group-item > span:first-child { position: relative; padding-left: 14px; }
 .sd-inbox .list-group-item > span:first-child::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--sd-blue); }
 
+/* ---------- Future enhancements ---------- */
+.sd-navfuture { display: inline-flex; align-items: center; gap: 4px; }
+.sd-icon-future { background: linear-gradient(135deg, #7a4cf0, #b07bff); box-shadow: 0 8px 20px rgba(122, 76, 240, .35); }
+.sd-num { display: block; font: 700 .75rem "Space Grotesk", system-ui, sans-serif; color: var(--sd-blue); letter-spacing: .05em; margin-bottom: 2px; }
+.sd-status { flex: none; font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.sd-status.ok { background: rgba(25, 135, 84, .12); color: #198754; }
+[data-bs-theme="dark"] .sd-status.ok { color: #63d29b; }
+.sd-status.concept { background: rgba(242, 182, 76, .16); color: #f6cd80; }
+.sd-fcard { border-top: 4px solid var(--sd-blue); }
+.sd-pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.sd-pipe span { font-size: .75rem; font-weight: 600; padding: 4px 9px; border-radius: 9px; background: var(--sd-blue-soft); color: var(--sd-blue); }
+.sd-pipe span.k { background: var(--sd-amber-soft); color: var(--sd-amber); }
+.sd-pipe i { font-style: normal; color: var(--sd-muted); font-size: .8rem; }
+.sd-echo { border-radius: 18px; padding: 16px; color: #fff; background: radial-gradient(300px 180px at 100% 0%, rgba(242, 182, 76, .22), transparent 70%), linear-gradient(160deg, #14203a 0%, #1b2c5c 100%); box-shadow: 0 16px 40px rgba(20, 32, 58, .28); }
+.sd-echo .sd-num { color: #f6cd80; }
+.sd-echo-sub { color: rgba(255, 255, 255, .75); font-size: .85rem; margin-top: 2px; }
+.sd-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sd-specs div { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 8px 10px; }
+.sd-specs b { display: block; font: 700 1.25rem "Space Grotesk", system-ui, sans-serif; color: #fff; }
+.sd-specs span { font-size: .72rem; color: rgba(255, 255, 255, .7); line-height: 1.25; display: block; }
+.sd-feats { margin: 0; padding-left: 1.1rem; font-size: .82rem; color: rgba(255, 255, 255, .85); display: grid; gap: 3px; }
+.sd-feats li::marker { color: #f6cd80; }
+.sd-note { font-size: .72rem; color: rgba(255, 255, 255, .6); }
+.sd-echo-link { color: #f6cd80; }
+.sd-echo-link:hover { color: #ffe0a6; }
+
 /* ---------- motion off for people who ask for less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .sd-eq i, body.listening .sd-orb .ring, .page:target, #send-btn.btn-danger, .sd-result { animation: none; }
@@ -244,6 +271,8 @@ body.listening #receive .sd-icon { background: linear-gradient(135deg, #c62f3f, 
 }
 
 /* small phones: everything still fits on one screen */
+@media (max-width: 479.98px) { .sd-navlabel { display: none; } }
+@media (max-width: 369.98px) { .navbar-brand > span { display: none; } }
 @media (max-width: 380px) { .navbar-brand { font-size: 1.1rem; margin-right: 0; } .sd-hero h1 { font-size: 1.35rem; } .sd-eq { display: none; } .sd-tag { font-size: .7rem; } }
 .sd-steps small { font-size: inherit; display: block; }
 /* short phones: Home keeps the essentials so it still fits one screen */

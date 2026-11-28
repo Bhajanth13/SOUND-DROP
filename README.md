@@ -18,13 +18,14 @@ Bhajanth V (2RUA26CSE0021), B.Tech CSE, Section A. Guide: Soujanya K V.
 - **Audible** (1,500–4,038 Hz) and **Silent** (17,500–19,192 Hz) modes
 - **Receive** with automatic mode detection, signal strength and an inbox
 - **Works offline and installs as an app** (Service Worker + web app manifest)
-- Compact Bootstrap layout: every page fits on one phone screen, light and dark mode
+- Compact Bootstrap layout: Home, Send and Receive each fit on one phone screen, light and dark mode
+- **Future enhancements** page: encrypted messages over sound (working in our Cipher Forge project) and Cipher Echo, a radio-free acoustic communicator (concept, not built)
 
 ## Built with as little JavaScript as possible
 
 | Job | Done by |
 |---|---|
-| The three pages and moving between them | HTML sections + CSS `:target` (no JavaScript) |
+| The four pages and moving between them | HTML sections + CSS `:target` (no JavaScript) |
 | Showing the fields for Text or Contact card, and the hint for each mode | CSS `:has()` (no JavaScript) |
 | Checking the form (required, length, phone pattern, email) | HTML5 validation + Bootstrap styles (no JavaScript) |
 | Look, layout, light and dark colours | Bootstrap 5 + `style.css` |
@@ -37,7 +38,7 @@ There is no framework and no build step: GitHub Pages serves these files exactly
 
 | File | What it does |
 |---|---|
-| `index.html` | The whole app: navbar, the Home, Send and Receive sections, the Send form with its HTML5 checks, and templates for a received message. |
+| `index.html` | The whole app: navbar, the Home, Send, Receive and Future enhancements sections, the Send form with its HTML5 checks, and templates for a received message. |
 | `style.css` | The look added to Bootstrap: light and dark colours, the hero with sound bars, the numbered steps, the Audible and Silent cards, the Listen button with sound rings, page switching with `:target`, format and mode switching with `:has()`, small-screen rules. |
 | `bootstrap.min.css` | Bootstrap 5.3.3, kept in the project so the app also works offline. |
 | `modem.js` | **The sound engine.** Tone settings, CRC-16, `encode()` / `transmit()` (sender), the detector, the FFT in an AudioWorklet, `decodeFrame()` / `createReceiver()` (receiver), and `pack()` / `unpack()` for the two message formats. |

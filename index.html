@@ -2,7 +2,7 @@
 <!--
   SoundDrop: the whole app is this one HTML page.
 
-  - The three pages (Home, Send, Receive) are <section>s. CSS shows the one named
+  - The four pages (Home, Send, Receive, Future enhancements) are <section>s. CSS shows the one named
     in the address (#send, #receive) with the :target selector, so moving between
     pages needs no JavaScript and the microphone keeps listening.
   - The Send form is checked by the browser itself (required, minlength, pattern,
@@ -30,7 +30,7 @@
 </head>
 <body>
 
-<!-- navbar: plain links to the three sections -->
+<!-- navbar: plain links to the four sections -->
 <nav class="navbar py-1 sd-nav sticky-top">
   <div class="container sd-container flex-nowrap">
     <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#home"><img src="icon.svg" width="28" height="28" alt=""> <span>Sound<b>Drop</b></span></a>
@@ -38,6 +38,7 @@
       <a class="nav-link px-1 px-sm-2" href="#home">Home</a>
       <a class="nav-link px-1 px-sm-2" href="#send">Send</a>
       <a class="nav-link px-1 px-sm-2" href="#receive">Receive<span class="sd-dot" title="Listening"></span></a>
+      <a class="nav-link px-1 px-sm-2 sd-navfuture" href="#future" aria-label="Future enhancements"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span class="sd-navlabel">Future</span></a>
     </div>
   </div>
 </nav>
@@ -196,6 +197,50 @@
       <p id="inbox-empty" class="text-body-secondary small mt-1 mb-0">Received messages are listed here.</p>
       <ul id="inbox" class="list-group list-group-flush sd-inbox"></ul>
     </div></div>
+  </section>
+
+  <!-- ===================== Future enhancements ===================== -->
+  <!-- Ideas beyond this project. Facts come from our Cipher Forge project (CS1812). -->
+  <section id="future" class="page sd-narrow vstack gap-3">
+    <div class="sd-head"><span class="sd-icon sd-icon-future"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><div><h1 class="h4 mb-0">Future enhancements</h1><p class="small text-body-secondary mb-0">Planned beyond this project. Not built into SoundDrop yet.</p></div></div>
+
+    <!-- 1: encrypted messages over sound -->
+    <article class="card sd-fcard"><div class="card-body p-3 vstack gap-2">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div><span class="sd-num">01</span><h2 class="h5 mb-0">Encrypted messages, sent by sound</h2></div>
+        <span class="sd-status ok">Working in Cipher Forge</span>
+      </div>
+      <p class="small text-body-secondary mb-0">Today anyone listening can read a SoundDrop message. With encryption, the message is locked with a shared key before it becomes tones. Everyone in the room can hear it, but only the person holding the key can read it.</p>
+      <div class="sd-pipe" aria-label="Message, then encrypt with key, then bytes 0 to 255, then two base-16 digits, then 16 tones">
+        <span>Message</span><i>→</i><span class="k">Encrypt (key)</span><i>→</i><span>Bytes 0–255</span><i>→</i><span>2 hex digits</span><i>→</i><span>Tones</span>
+      </div>
+      <p class="small mb-0"><span class="text-body-secondary">The receiver undoes each step in reverse order. The key is given separately, for example by a QR code shown only to the right person.</span></p>
+      <a class="small fw-semibold" href="https://bhajanth13.github.io/cipher-forge/future.html" target="_blank" rel="noopener">See it working in Cipher Forge ↗</a>
+    </div></article>
+
+    <!-- 2: Cipher Echo, a dedicated device -->
+    <article class="sd-echo vstack gap-2">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div><span class="sd-num">02</span><h2 class="h5 mb-0">Cipher Echo</h2><p class="mb-0 sd-echo-sub">A pocket device that sends encrypted messages as ultrasound, with no radio at all.</p></div>
+        <span class="sd-status concept">Concept, not built</span>
+      </div>
+      <div class="sd-specs">
+        <div><b>0</b><span>radios: no Wi-Fi, Bluetooth or cellular</span></div>
+        <div><b>13 mm</b><span>thin, 78 × 56 mm face</span></div>
+        <div><b>110 m</b><span>range in far mode*</span></div>
+        <div><b>48.7 days</b><span>per charge, listening 2.4 h a day*</span></div>
+      </div>
+      <ul class="sd-feats">
+        <li>3.3″ touch e-paper screen with an on-screen keyboard: no clicks, no glow</li>
+        <li>Four ultrasonic horns (18–24 kHz) and four ultrasonic microphones that point toward the sender</li>
+        <li>Error correction RS(15, 9) fixes up to 3 wrong digits in 15</li>
+        <li>Far mode: eight nickel–titanium petals open into a 10 cm dish for extra range</li>
+        <li>Key kept in a secure chip, unlocked by fingerprint; panic wipe and tamper response erase it</li>
+        <li>A physical switch cuts power to all microphones</li>
+      </ul>
+      <p class="sd-note mb-0">* Calculated from the physics of sound and from datasheet currents, not measured. Cipher Echo is a concept design; the chips named in it are real, available parts.</p>
+      <a class="small fw-semibold sd-echo-link" href="https://bhajanth13.github.io/cipher-forge/device.html" target="_blank" rel="noopener">Explore Cipher Echo in Cipher Forge ↗</a>
+    </article>
   </section>
 </main>
 
