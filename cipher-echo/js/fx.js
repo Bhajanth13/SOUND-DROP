@@ -15,10 +15,11 @@
   const toggle = document.getElementById('theme-toggle');
   function theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function label() {
+    if (!toggle) return;   // SoundDrop: the theme follows the device, no switch
     toggle.setAttribute('aria-label', theme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
     toggle.title = toggle.getAttribute('aria-label');
   }
-  toggle.addEventListener('click', function () {
+  if (toggle) toggle.addEventListener('click', function () {
     const next = theme() === 'light' ? 'dark' : 'light';
     root.classList.add('theme-anim');
     root.setAttribute('data-theme', next);

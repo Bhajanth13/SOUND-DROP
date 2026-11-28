@@ -1,0 +1,114 @@
+/* SoundDrop: the Cipher Echo page in SoundDrop's own look.
+   Loaded last. It swaps Cipher Forge's colours, fonts, corners and navbar
+   for SoundDrop's: deep navy, electric blue, amber, Space Grotesk headings. */
+
+/* ---------- colours: dark (default) ---------- */
+html.fx, html.fx.dev {
+  --graphite: #0a1120;
+  --graphite-2: #0d1628;
+  --plate: #111c32;
+  --plate-2: #16233f;
+  --rule: #26365a;
+  --rule-soft: #1b2843;
+  --steel: #e9eef8;
+  --steel-2: #b7c3dc;
+  --muted: #8d9bbb;
+  --brass: #f2b64c;
+  --brass-soft: rgba(242, 182, 76, .14);
+  --on-brass: #1b1405;
+  --signal: #8aa4ff;
+  --signal-soft: rgba(108, 140, 255, .14);
+  --signal-line: rgba(108, 140, 255, .35);
+  --signal-glow: rgba(108, 140, 255, .45);
+  --nav-bg: rgba(10, 17, 32, .78);
+  --bg-clear: rgba(10, 17, 32, 0);
+  --star: 200, 214, 255;
+  --shadow: 0 18px 44px rgba(0, 0, 0, .45);
+  --radius: 14px;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sd-head: "Space Grotesk", system-ui, sans-serif;
+  --sd-blue: #6c8cff;
+  --sd-grad: linear-gradient(135deg, #2f5bea 0%, #5b7dff 100%);
+  /* the circuit board in SoundDrop's navy instead of black */
+  --pcb-a: #12224a; --pcb-b: #0c1838; --pcb-edge: #24407a;
+}
+
+/* ---------- colours: light ---------- */
+html.fx[data-theme="light"], html.fx.dev[data-theme="light"] {
+  --graphite: #f2f5fb;
+  --graphite-2: #f7f9fd;
+  --plate: #ffffff;
+  --plate-2: #eef2fb;
+  --rule: #d5ddee;
+  --rule-soft: #e3e9f4;
+  --steel: #14203a;
+  --steel-2: #3a4766;
+  --muted: #5b6785;
+  --brass: #b8740c;
+  --brass-soft: rgba(201, 132, 18, .12);
+  --on-brass: #ffffff;
+  --signal: #2f5bea;
+  --signal-soft: rgba(47, 91, 234, .09);
+  --signal-line: rgba(47, 91, 234, .32);
+  --signal-glow: rgba(47, 91, 234, .25);
+  --nav-bg: rgba(242, 245, 251, .82);
+  --bg-clear: rgba(242, 245, 251, 0);
+  --star: 47, 91, 234;
+  --shadow: 0 10px 30px rgba(20, 32, 58, .08);
+  --sd-blue: #2f5bea;
+  --pcb-a: #1d3470; --pcb-b: #152a5c; --pcb-edge: #2f4c94;
+}
+
+/* the page background: SoundDrop's soft blue and amber glows */
+html.fx body {
+  background:
+    radial-gradient(700px 380px at 100% 0%, var(--signal-soft), transparent 70%),
+    radial-gradient(600px 360px at 0% 100%, var(--brass-soft), transparent 70%),
+    var(--graphite) fixed;
+  font-family: var(--sans);
+}
+
+/* ---------- type: Space Grotesk for headings, like the rest of SoundDrop ---------- */
+.fx-title, .fx-h2, h1, h2, h3, .brand, .ex-card h3, .steps-card h3, .hw-card h3, .nc-title, .footer-title {
+  font-family: var(--sd-head); letter-spacing: -.02em;
+}
+.fx-title { font-weight: 700; letter-spacing: -.035em; }
+.fx-h2 { font-weight: 700; }
+.fx-kicker { letter-spacing: .12em; font-weight: 600; }
+.dv-title {
+  background: linear-gradient(180deg, var(--steel) 30%, var(--signal) 130%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- navbar: frosted, brand and pill links like SoundDrop ---------- */
+.nav { height: 58px; border-bottom: 1px solid var(--rule-soft); }
+.brand { gap: 8px; font-weight: 700; font-size: 1.25rem; color: var(--steel); }
+.brand b { color: var(--sd-blue); font-weight: 700; }
+.nav-steps a { border-radius: 999px; font-weight: 500; color: var(--muted); }
+.nav-steps a:hover { color: var(--steel); background: transparent; }
+.fx .nav-steps a.is-current { color: var(--sd-blue); background: var(--signal-soft); font-weight: 600; }
+.fx .nav-progress span { background: var(--sd-grad); box-shadow: 0 0 10px var(--signal-glow); }
+.subnav { border-radius: 16px; }
+.subnav a { border-radius: 12px; font-weight: 500; }
+.subnav a[aria-current="page"] { color: #fff; background: var(--sd-grad); box-shadow: 0 6px 16px var(--signal-glow); }
+.subnav a[aria-current="page"] .mono { color: rgba(255, 255, 255, .8); }
+
+/* ---------- buttons: SoundDrop's gradient primary and outline ---------- */
+.btn { border-radius: 12px; font-weight: 600; }
+.btn-primary, .btn.primary, .dv-cta .btn:first-child {
+  background: var(--sd-grad); color: #fff; border-color: transparent; box-shadow: 0 8px 22px var(--signal-glow);
+}
+
+/* ---------- cards and panels: rounder corners, softer edges ---------- */
+.ex-card, .steps-card, .hw-card, .why-card, .xsec-wrap, .parts-wrap, .power-card, .rc-card, .range-card, .calc, .fp-card {
+  border-radius: 18px;
+}
+
+/* the HUD corner brackets in blue */
+.hud-corner { border-color: var(--signal-line) !important; }
+
+/* footer */
+.footer { border-top: 1px solid var(--rule-soft); }
+.footer-title b { color: var(--sd-blue); }
+.hud-a { display: none; }   /* the kicker below already says this */

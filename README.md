@@ -19,7 +19,7 @@ Bhajanth V (2RUA26CSE0021), B.Tech CSE, Section A. Guide: Soujanya K V.
 - **Receive** with automatic mode detection, signal strength and an inbox
 - **Works offline and installs as an app** (Service Worker + web app manifest)
 - Compact Bootstrap layout: Home, Send and Receive each fit on one phone screen, light and dark mode
-- **Future enhancements** page: encrypted messages over sound (working in our Cipher Forge project) and Cipher Echo, a radio-free acoustic communicator (concept, not built), each with its own visual page
+- **Future enhancements**: 01 Cipher Forge, messages encrypted with a cipher you build before they become tones (working in our Cipher Forge project), and 02 Cipher Echo, a radio-free acoustic communicator (concept, not built)
 
 ## Built with as little JavaScript as possible
 
@@ -42,8 +42,8 @@ There is no framework and no build step: GitHub Pages serves these files exactly
 | `style.css` | The look added to Bootstrap: light and dark colours, the hero with sound bars, the numbered steps, the Audible and Silent cards, the Listen button with sound rings, page switching with `:target`, format and mode switching with `:has()`, small-screen rules. |
 | `bootstrap.min.css` | Bootstrap 5.3.3, kept in the project so the app also works offline. |
 | `modem.js` | **The sound engine.** Tone settings, CRC-16, `encode()` / `transmit()` (sender), the detector, the FFT in an AudioWorklet, `decodeFrame()` / `createReceiver()` (receiver), and `pack()` / `unpack()` for the two message formats. |
-| `future.css` | The Future enhancements page: Send it by sound (the five-layer message journey) and Cipher Echo (3D device, take-it-apart view, range by mode, petal bloom), all with CSS only. |
-| `cipher-echo/` | The Cipher Echo page (future enhancement 02), copied from our Cipher Forge project and adapted to SoundDrop: 3D exploded view, cross-section, range map and petal bloom. It has its own CSS, fonts and JavaScript, used only on this page. |
+| `future.css` | The Future enhancements page, 01 Cipher Forge: the five-layer message journey, key numbers and one sender with two listeners, all with CSS only. |
+| `cipher-echo/` | Future enhancement 02, Cipher Echo: 3D exploded view, cross-section, range map and petal bloom. Built from our Cipher Forge project's Cipher Echo page and restyled in SoundDrop's colours and fonts (`css/sounddrop.css`). It has its own JavaScript, used only on this page. |
 | `app.js` | Connects the page to the sound engine: size meter, sending and its progress, listening, status, the received message and the inbox; registers the Service Worker. |
 | `sw.js` | Service Worker: saves the app's files so it opens offline. |
 | `manifest.webmanifest` | App name, icons and colours, so the site can be installed like an app. |

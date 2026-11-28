@@ -208,7 +208,7 @@
   </section>
 
   <!-- ===================== Future enhancements =====================
-       Two ideas from our Cipher Forge project, shown with HTML and CSS only:
+       01 Cipher Forge (encryption) and 02 Cipher Echo (a device, its own page). 01 uses HTML and CSS only:
        the switches below are radio buttons and checkboxes read by CSS :has(). -->
   <section id="future" class="page sd-narrow vstack gap-3">
     <div class="sd-head"><span class="sd-icon sd-icon-future"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><div><h1 class="h4 mb-0">Future enhancements</h1><p class="small text-body-secondary mb-0">Where SoundDrop goes next. Not built into SoundDrop yet.</p></div></div>
@@ -216,17 +216,17 @@
     <!-- the two ideas: choose one -->
     <div class="fx-tabs" role="radiogroup" aria-label="Future enhancement">
       <input type="radio" name="fx" id="fx1" checked>
-      <label for="fx1"><span>01</span>Send it by sound<small>Encrypted messages</small></label>
-      <a class="fx-tablink" href="cipher-echo/"><span>02</span>Cipher Echo<small>A device with no radio, in 3D ↗</small></a>
+      <label for="fx1"><span>01</span>Cipher Forge<small>Encrypted messages</small></label>
+      <a class="fx-tablink" href="cipher-echo/"><span>02</span>Cipher Echo<small>A device with no radio, in 3D →</small></a>
     </div>
 
-    <!-- ============ 01 · SEND IT BY SOUND ============ -->
+    <!-- ============ 01 · CIPHER FORGE: encrypted messages ============ -->
     <div class="fx-panel fx-p1 vstack gap-3">
 
       <div class="fx-hero">
         <div class="fx-read"><span>KEY <b>●●●●</b></span><span>BAND <b>AUDIBLE · SILENT</b></span><span>RADIO <b>0</b></span></div>
-        <h2 class="fx-title">Send it<br>by sound</h2>
-        <p class="fx-lead">Encrypted first, then carried through the air as tones. Every device in the room hears it. Only the key opens it.</p>
+        <h2 class="fx-title">Cipher<br>Forge</h2>
+        <p class="fx-lead">Lock each message with a cipher you build, then send it as tones. Every device in the room hears it. Only the key opens it.</p>
         <div class="fx-flow" aria-label="Hi becomes Kl, then the hex digits 4B 6C, then four tones">
           <span class="fx-chip">Hi</span><i>→</i><span class="fx-chip k">Kl</span><i>→</i><span class="fx-chip">4B 6C</span><i>→</i>
           <span class="fx-tones" aria-hidden="true"><b style="--n:4;--d:0s"></b><b style="--n:11;--d:.35s"></b><b style="--n:6;--d:.7s"></b><b style="--n:12;--d:1.05s"></b></span>

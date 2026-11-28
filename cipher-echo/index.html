@@ -6,13 +6,14 @@
 <script src="js/fps30.js?v=1"></script>
 <title>Cipher Echo · SoundDrop future enhancements</title>
 <meta name="description" content="A future enhancement for SoundDrop: Cipher Echo, a pocket cipher communicator with no radio that sends and receives encrypted messages as ultrasound. Concept design, taken apart in 3D.">
-<meta name="theme-color" content="#05080D">
+<meta name="theme-color" content="#0a1120">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('cf-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>document.documentElement.classList.add('js');(function(){var m=matchMedia('(prefers-color-scheme: light)');function s(){document.documentElement.setAttribute('data-theme',m.matches?'light':'dark');}s();m.addEventListener('change',s);})();</script>
 <link rel="stylesheet" href="css/fonts.css?v=8">
 <link rel="stylesheet" href="css/style.css?v=10">
 <link rel="stylesheet" href="css/future.css?v=13">
 <link rel="stylesheet" href="css/device.css?v=29">
+<link rel="stylesheet" href="css/sounddrop.css?v=1">
 </head>
 <body>
 
@@ -22,25 +23,19 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="../#home" aria-label="SoundDrop, home">
-    <img src="../icon.svg" width="26" height="26" alt="" style="margin-right:8px;vertical-align:-6px">SoundDrop
+    <img src="../icon.svg" width="28" height="28" alt=""><span>Sound<b>Drop</b></span>
   </a>
   <nav aria-label="Sections">
     <ol class="nav-steps">
       <li><a href="../#home">Home</a></li>
       <li><a href="../#send">Send</a></li>
       <li><a href="../#receive">Receive</a></li>
-      <li><a href="../#future" class="is-current">Future enhancements</a></li>
+      <li><a href="../#future" class="is-current">✦ Future</a></li>
     </ol>
   </nav>
-  <div class="nav-actions">
-    <button type="button" class="nav-btn icon" id="theme-toggle" aria-label="Switch to light mode">
-      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
   <div class="nav-progress" aria-hidden="true"><span id="progress"></span></div>
   <nav class="subnav" aria-label="Future enhancements">
-    <a href="../#future"><span class="mono">01</span> Send it by sound</a>
+    <a href="../#future"><span class="mono">01</span> Cipher Forge</a>
     <a href="./" aria-current="page"><span class="mono">02</span> Cipher Echo</a>
   </nav>
 </header>
@@ -408,9 +403,9 @@
 </main>
 
 <footer class="footer">
-  <p class="footer-title">SoundDrop</p>
+  <p class="footer-title">Sound<b>Drop</b></p>
   <p>Cipher Echo is a future enhancement for SoundDrop, a CS1309 Web Technology mini project by Bhajanth V (2RUA26CSE0021), B.Tech CSE, RV University, Mysuru. Guide: Prof. Soujanya K V. The Cipher Echo design comes from Cipher Forge, our CS1812 Discrete Mathematics and Set Theory project by Group G1: Bhajanth V, K G Deepika, Amulya G M, Dibyanishant Sharma Sarker, Madhushree M S and Hruthvick B S.</p>
-  <p class="muted"><a href="../#future">Send it by sound</a> · <a href="../#home">Back to SoundDrop</a></p>
+  <p class="muted"><a href="../#future">01 Cipher Forge</a> · <a href="../#home">Back to SoundDrop</a></p>
 </footer>
 
 <script src="js/fx.js?v=9"></script>
