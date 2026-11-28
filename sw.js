@@ -1,7 +1,8 @@
 // SoundDrop Service Worker: lets the app open with no internet.
 // Network first: when online the newest version loads and a copy is saved;
-// when offline (airplane mode) the saved copy is used.
-const CACHE = "sounddrop-v5";                    // change the name to replace old saved copies
+// when offline (airplane mode) the saved copy is used. "no-cache" asks the
+// server whether a file changed, so a new version shows on the next load.
+const CACHE = "sounddrop-v6";                    // change the name to replace old saved copies
 const FILES = ["./", "./index.html", "./style.css", "./bootstrap.min.css", "./app.js", "./modem.js", "./icon.svg",
   "./manifest.webmanifest", "./fonts/space-grotesk.woff2", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
@@ -23,7 +24,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   const key = req.mode === "navigate" ? "./index.html" : req;      // every page load is index.html
   event.respondWith(
-    fetch(req)
+    fetch(req.mode === "navigate" ? new Request(req.url, { cache: "no-cache" }) : new Request(req, { cache: "no-cache" }))
       .then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((cache) => cache.put(key, copy)); }
         return res;
