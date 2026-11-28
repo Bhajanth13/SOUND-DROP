@@ -80,7 +80,7 @@ main:not(:has(.page:target)) #home { display: flex; }
 .sd-nav { background: color-mix(in srgb, var(--sd-bg) 78%, transparent) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--sd-line) !important; }
 .navbar-brand { font-weight: 700; color: var(--sd-ink) !important; }
 .navbar-brand b { color: var(--sd-blue); font-weight: 700; }
-.nav-link { color: var(--sd-muted); border-radius: 999px; font-weight: 500; }
+.nav-link { color: var(--sd-muted); border-radius: 999px; font-weight: 500; white-space: nowrap; }
 .nav-link:hover { color: var(--sd-ink); }
 /* the navbar link of the page on screen is highlighted */
 body:not(:has(.page:target)) .nav-link[href="#home"],
@@ -313,6 +313,7 @@ body.listening #receive .sd-icon { background: linear-gradient(135deg, #c62f3f, 
 
 /* small phones: everything still fits on one screen */
 @media (max-width: 479.98px) { .sd-navlabel { display: none; } }
+@media (max-width: 419.98px) { .navbar-brand { margin-right: 0; font-size: 1.15rem; } .navbar .nav-link { padding-left: .3rem !important; padding-right: .3rem !important; } }
 @media (max-width: 369.98px) { .navbar-brand > span { display: none; } }
 @media (max-width: 380px) { .navbar-brand { font-size: 1.1rem; margin-right: 0; } .sd-hero h1 { font-size: 1.35rem; } .sd-eq { display: none; } .sd-tag { font-size: .7rem; } }
 .sd-steps small { font-size: inherit; display: block; }
