@@ -42,6 +42,7 @@ There is no framework and no build step: GitHub Pages serves these files exactly
 | `style.css` | The look added to Bootstrap: light and dark colours, the hero with sound bars, the numbered steps, the Audible and Silent cards, the Listen button with sound rings, page switching with `:target`, format and mode switching with `:has()`, small-screen rules. |
 | `bootstrap.min.css` | Bootstrap 5.3.3, kept in the project so the app also works offline. |
 | `modem.js` | **The sound engine.** Tone settings, CRC-16, `encode()` / `transmit()` (sender), the detector, the FFT in an AudioWorklet, `decodeFrame()` / `createReceiver()` (receiver), and `pack()` / `unpack()` for the two message formats. |
+| `future.css` | The Future enhancements page: Send it by sound (the five-layer message journey) and Cipher Echo (3D device, take-it-apart view, range by mode, petal bloom), all with CSS only. |
 | `app.js` | Connects the page to the sound engine: size meter, sending and its progress, listening, status, the received message and the inbox; registers the Service Worker. |
 | `sw.js` | Service Worker: saves the app's files so it opens offline. |
 | `manifest.webmanifest` | App name, icons and colours, so the site can be installed like an app. |

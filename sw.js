@@ -2,8 +2,8 @@
 // Network first: when online the newest version loads and a copy is saved;
 // when offline (airplane mode) the saved copy is used. "no-cache" asks the
 // server whether a file changed, so a new version shows on the next load.
-const CACHE = "sounddrop-v6";                    // change the name to replace old saved copies
-const FILES = ["./", "./index.html", "./style.css", "./bootstrap.min.css", "./app.js", "./modem.js", "./icon.svg",
+const CACHE = "sounddrop-v7";                    // change the name to replace old saved copies
+const FILES = ["./", "./index.html", "./style.css", "./future.css", "./bootstrap.min.css", "./app.js", "./modem.js", "./icon.svg",
   "./manifest.webmanifest", "./fonts/space-grotesk.woff2", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 // install: save every file of the app

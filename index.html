@@ -25,6 +25,7 @@
   <meta name="apple-mobile-web-app-title" content="SoundDrop">
   <link rel="stylesheet" href="bootstrap.min.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="future.css">
   <!-- light or dark: Bootstrap switches its colours with data-bs-theme -->
   <script>document.documentElement.dataset.bsTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";</script>
 </head>
@@ -199,48 +200,218 @@
     </div></div>
   </section>
 
-  <!-- ===================== Future enhancements ===================== -->
-  <!-- Ideas beyond this project. Facts come from our Cipher Forge project (CS1812). -->
+  <!-- ===================== Future enhancements =====================
+       Two ideas from our Cipher Forge project, shown with HTML and CSS only:
+       the switches below are radio buttons and checkboxes read by CSS :has(). -->
   <section id="future" class="page sd-narrow vstack gap-3">
-    <div class="sd-head"><span class="sd-icon sd-icon-future"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><div><h1 class="h4 mb-0">Future enhancements</h1><p class="small text-body-secondary mb-0">Planned beyond this project. Not built into SoundDrop yet.</p></div></div>
+    <div class="sd-head"><span class="sd-icon sd-icon-future"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><div><h1 class="h4 mb-0">Future enhancements</h1><p class="small text-body-secondary mb-0">Where SoundDrop goes next. Not built into SoundDrop yet.</p></div></div>
 
-    <!-- 1: encrypted messages over sound -->
-    <article class="card sd-fcard"><div class="card-body p-3 vstack gap-2">
-      <div class="d-flex justify-content-between align-items-start gap-2">
-        <div><span class="sd-num">01</span><h2 class="h5 mb-0">Encrypted messages, sent by sound</h2></div>
-        <span class="sd-status ok">Working in Cipher Forge</span>
-      </div>
-      <p class="small text-body-secondary mb-0">Today anyone listening can read a SoundDrop message. With encryption, the message is locked with a shared key before it becomes tones. Everyone in the room can hear it, but only the person holding the key can read it.</p>
-      <div class="sd-pipe" aria-label="Message, then encrypt with key, then bytes 0 to 255, then two base-16 digits, then 16 tones">
-        <span>Message</span><i>→</i><span class="k">Encrypt (key)</span><i>→</i><span>Bytes 0–255</span><i>→</i><span>2 hex digits</span><i>→</i><span>Tones</span>
-      </div>
-      <p class="small mb-0"><span class="text-body-secondary">The receiver undoes each step in reverse order. The key is given separately, for example by a QR code shown only to the right person.</span></p>
-      <a class="small fw-semibold" href="https://bhajanth13.github.io/cipher-forge/future.html" target="_blank" rel="noopener">See it working in Cipher Forge ↗</a>
-    </div></article>
+    <!-- the two ideas: choose one -->
+    <div class="fx-tabs" role="radiogroup" aria-label="Future enhancement">
+      <input type="radio" name="fx" id="fx1" checked>
+      <label for="fx1"><span>01</span>Send it by sound<small>Encrypted messages</small></label>
+      <input type="radio" name="fx" id="fx2">
+      <label for="fx2"><span>02</span>Cipher Echo<small>A device with no radio</small></label>
+    </div>
 
-    <!-- 2: Cipher Echo, a dedicated device -->
-    <article class="sd-echo vstack gap-2">
-      <div class="d-flex justify-content-between align-items-start gap-2">
-        <div><span class="sd-num">02</span><h2 class="h5 mb-0">Cipher Echo</h2><p class="mb-0 sd-echo-sub">A pocket device that sends encrypted messages as ultrasound, with no radio at all.</p></div>
-        <span class="sd-status concept">Concept, not built</span>
+    <!-- ============ 01 · SEND IT BY SOUND ============ -->
+    <div class="fx-panel fx-p1 vstack gap-3">
+
+      <div class="fx-hero">
+        <div class="fx-read"><span>KEY <b>●●●●</b></span><span>BAND <b>AUDIBLE · SILENT</b></span><span>RADIO <b>0</b></span></div>
+        <h2 class="fx-title">Send it<br>by sound</h2>
+        <p class="fx-lead">Encrypted first, then carried through the air as tones. Every device in the room hears it. Only the key opens it.</p>
+        <div class="fx-flow" aria-label="Hi becomes Kl, then the hex digits 4B 6C, then four tones">
+          <span class="fx-chip">Hi</span><i>→</i><span class="fx-chip k">Kl</span><i>→</i><span class="fx-chip">4B 6C</span><i>→</i>
+          <span class="fx-tones" aria-hidden="true"><b style="--n:4;--d:0s"></b><b style="--n:11;--d:.35s"></b><b style="--n:6;--d:.7s"></b><b style="--n:12;--d:1.05s"></b></span>
+        </div>
+        <p class="fx-tag ok">Working prototype in our Cipher Forge project</p>
       </div>
-      <div class="sd-specs">
-        <div><b>0</b><span>radios: no Wi-Fi, Bluetooth or cellular</span></div>
-        <div><b>13 mm</b><span>thin, 78 × 56 mm face</span></div>
-        <div><b>110 m</b><span>range in far mode*</span></div>
-        <div><b>48.7 days</b><span>per charge, listening 2.4 h a day*</span></div>
+
+      <!-- how a message travels: five layers -->
+      <div class="fx-card">
+        <h3 class="fx-h">How a message travels</h3>
+        <p class="fx-sub">Five layers, one composition. Example key: shift each letter by 3.</p>
+        <div class="fx-stack">
+          <div class="fx-layer" style="--i:0"><span class="n">1</span><span class="t">Message</span><span class="v">Hi</span></div>
+          <div class="fx-layer" style="--i:1"><span class="n">2</span><span class="t">F, your cipher</span><span class="v k">Kl</span></div>
+          <div class="fx-layer" style="--i:2"><span class="n">3</span><span class="t">code: letter → 0–255</span><span class="v">75 · 108</span></div>
+          <div class="fx-layer" style="--i:3"><span class="n">4</span><span class="t">hex: two base-16 digits</span><span class="v">4B · 6C</span></div>
+          <div class="fx-layer" style="--i:4"><span class="n">5</span><span class="t">tones: digit → frequency</span><span class="v">4 · B · 6 · C</span></div>
+        </div>
+        <div class="fx-formula">
+          <p><span>send</span> = tones ∘ hex ∘ code ∘ F</p>
+          <p><span>receive</span> = F<sup>−1</sup> ∘ code<sup>−1</sup> ∘ hex<sup>−1</sup> ∘ tones<sup>−1</sup></p>
+        </div>
       </div>
-      <ul class="sd-feats">
-        <li>3.3″ touch e-paper screen with an on-screen keyboard: no clicks, no glow</li>
-        <li>Four ultrasonic horns (18–24 kHz) and four ultrasonic microphones that point toward the sender</li>
-        <li>Error correction RS(15, 9) fixes up to 3 wrong digits in 15</li>
-        <li>Far mode: eight nickel–titanium petals open into a 10 cm dish for extra range</li>
-        <li>Key kept in a secure chip, unlocked by fingerprint; panic wipe and tamper response erase it</li>
-        <li>A physical switch cuts power to all microphones</li>
-      </ul>
-      <p class="sd-note mb-0">* Calculated from the physics of sound and from datasheet currents, not measured. Cipher Echo is a concept design; the chips named in it are real, available parts.</p>
-      <a class="small fw-semibold sd-echo-link" href="https://bhajanth13.github.io/cipher-forge/device.html" target="_blank" rel="noopener">Explore Cipher Echo in Cipher Forge ↗</a>
-    </article>
+
+      <!-- numbers -->
+      <div class="fx-nums">
+        <div><b>16</b><span>tones, one per base-16 digit</span></div>
+        <div><b>2</b><span>tones per character (16 × 16 = 256)</span></div>
+        <div><b>mod 256</b><span>checksum travels with the message</span></div>
+        <div><b>0</b><span>internet connections needed</span></div>
+      </div>
+
+      <!-- loud, public, still private -->
+      <div class="fx-card">
+        <h3 class="fx-h">Loud, public, still private</h3>
+        <div class="fx-room" aria-label="The sender's message Hi reaches two phones. The one with the key reads Hi, the one without sees Kl.">
+          <div class="fx-phone"><small>Sender</small><b>Hi</b></div>
+          <div class="fx-waves" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="vstack gap-2">
+            <div class="fx-phone good"><small>With the key</small><b>Hi</b></div>
+            <div class="fx-phone bad"><small>Without it</small><b>Kl</b></div>
+          </div>
+        </div>
+        <div class="fx-why">
+          <div><b>Everyone hears it</b><span>Like a radio broadcast. Hiding the signal is not the goal.</span></div>
+          <div><b>Only the key reads it</b><span>A listener without the key gets ciphertext.</span></div>
+          <div><b>Nothing lost silently</b><span>One misheard tone and the checksum fails.</span></div>
+          <div><b>Key by QR code</b><span>Shown only to the right person, never with the message.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 02 · CIPHER ECHO ============ -->
+    <div class="fx-panel fx-p2 vstack gap-3">
+
+      <div class="fx-hero echo">
+        <div class="fx-read"><span>RF EMISSIONS <b>0</b></span><span>SIZE <b>78 × 56 × 13 MM</b></span><span>RANGE <b>110 M</b></span></div>
+        <div class="ce-hero-grid">
+          <div>
+            <h2 class="fx-title">Cipher<br>Echo</h2>
+            <p class="fx-lead">A credit-card-sized communicator. Type, tap Send, and the message leaves encrypted as ultrasound. No Wi-Fi, no Bluetooth, no cellular.</p>
+          </div>
+          <!-- the device in 3D -->
+          <div class="ce-scene" aria-hidden="true">
+            <div class="ce-device">
+              <div class="ce-face"><div class="ce-screen"><p>MEET AT 4</p><p class="dim">sent · encrypted</p><div class="ce-keys"></div></div></div>
+              <div class="ce-edge"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="fx-specs">
+          <div><b>0</b><span>radios</span></div>
+          <div><b>13 mm</b><span>thin</span></div>
+          <div><b>110 m</b><span>far mode*</span></div>
+          <div><b>48.7 d</b><span>per charge*</span></div>
+        </div>
+        <p class="fx-tag concept">Concept design, not built yet</p>
+      </div>
+
+      <!-- take it apart -->
+      <div class="fx-card dark ce-ex">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <h3 class="fx-h mb-0">Take it apart</h3>
+          <input type="checkbox" id="ce-open" class="fx-toggle-input">
+          <label for="ce-open" class="fx-toggle"><span class="off">Take it apart</span><span class="on">Put it back</span></label>
+        </div>
+        <p class="fx-sub">8 layers, 120+ parts, 13 mm in all.</p>
+        <div class="ce-ex-stage" aria-hidden="true">
+          <div class="ce-stack">
+            <div class="ce-l l8" style="--i:0"></div>
+            <div class="ce-l l7" style="--i:1"></div>
+            <div class="ce-l l6" style="--i:2"><i class="bat"></i><i class="bat r"></i><i class="horns"></i></div>
+            <div class="ce-l l5" style="--i:3"><i class="chip c1"></i><i class="chip c2"></i><i class="chip c3"></i></div>
+            <div class="ce-l l4" style="--i:4"></div>
+            <div class="ce-l l3" style="--i:5"><i class="txt"></i></div>
+            <div class="ce-l l2" style="--i:6"></div>
+            <div class="ce-l l1" style="--i:7"></div>
+          </div>
+        </div>
+        <ol class="ce-list">
+          <li><b>Titanium bezel</b><span>1.0 mm</span></li>
+          <li><b>Sapphire glass and touch</b><span>0.7 + 0.2 mm</span></li>
+          <li><b>Touch e-paper, 3.3″</b><span>1.2 mm</span></li>
+          <li><b>Titanium mid-frame</b><span>1.2 mm walls</span></li>
+          <li><b>Main board</b><span>1.0 mm, 8 layers</span></li>
+          <li><b>Power and sound</b><span>5.0 mm</span></li>
+          <li><b>Ceramic back</b><span>1.0 mm</span></li>
+          <li><b>Fasteners and seal</b><span>M1.4 × 4</span></li>
+        </ol>
+      </div>
+
+      <!-- range by mode -->
+      <div class="fx-card dark ce-range">
+        <h3 class="fx-h">How far it reaches</h3>
+        <div class="fx-seg" role="radiogroup" aria-label="Mode">
+          <input type="radio" name="cem" id="cem-q"><label for="cem-q">Quiet</label>
+          <input type="radio" name="cem" id="cem-l" checked><label for="cem-l">Long-range</label>
+          <input type="radio" name="cem" id="cem-f"><label for="cem-f">Far</label>
+        </div>
+        <div class="ce-bars">
+          <div class="b ph"><span>Phone</span><i style="--r:7"></i><em>7 m</em></div>
+          <div class="b q"><span>Quiet</span><i style="--r:20"></i><em>20 m</em></div>
+          <div class="b l"><span>Long-range</span><i style="--r:65"></i><em>65 m</em></div>
+          <div class="b f"><span>Far</span><i style="--r:110"></i><em>110 m</em></div>
+        </div>
+        <p class="ce-info q">Quiet · 16.9–18.9 kHz · indoors · phones running Send it by sound can join</p>
+        <p class="ce-info l">Long-range · 20.5–22.0 kHz · 4 horns, 4 mics and error correction · line of sight</p>
+        <p class="ce-info f">Far · petal reflector on both units · line of sight · narrow beam, ±5.6°</p>
+      </div>
+
+      <!-- far mode petals -->
+      <div class="fx-card dark ce-far">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <h3 class="fx-h mb-0">Far mode: a titanium flower</h3>
+          <input type="checkbox" id="ce-bloom" class="fx-toggle-input">
+          <label for="ce-bloom" class="fx-toggle"><span class="off">Bloom</span><span class="on">Fold</span></label>
+        </div>
+        <div class="ce-dish-wrap" aria-hidden="true">
+          <div class="ce-beam"><i></i><i></i><i></i><i></i></div>
+          <div class="ce-dish">
+            <i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i>
+            <b class="pod"></b>
+          </div>
+        </div>
+        <div class="ce-dish-facts">
+          <div><b>8</b><span>nitinol petals, 0.1 mm</span></div>
+          <div><b>10 cm</b><span>dish when open</span></div>
+          <div><b>+22.8 dB</b><span>gain at each end*</span></div>
+        </div>
+      </div>
+
+      <!-- noise to message -->
+      <div class="fx-card dark">
+        <h3 class="fx-h">From noise to message</h3>
+        <div class="ce-funnel">
+          <div style="--w:100%"><b>What the mics hear</b><span>speech, fans, traffic</span></div>
+          <div style="--w:86%"><b>High-pass at 18 kHz</b><span>human sounds removed</span></div>
+          <div style="--w:72%"><b>4-mic beamforming</b><span>+6 dB toward the sender</span></div>
+          <div style="--w:58%"><b>Adaptive threshold</b><span>9 dB above the floor</span></div>
+          <div style="--w:44%" class="last"><b>RS(15, 9)</b><span>fixes 3 bad digits</span></div>
+        </div>
+      </div>
+
+      <!-- built to go unnoticed -->
+      <div class="fx-card dark">
+        <h3 class="fx-h">Built to go unnoticed</h3>
+        <div class="ce-feats">
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M3 3l18 18"/></svg><b>No radio</b></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><b>Above hearing</b></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><b>Silent keyboard</b></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M3 3l18 18"/></svg><b>No glow</b></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11c0 3-1 6-3 8M8 9a4 4 0 0 1 8 0c0 4-1 8-3 11M5 12c0-4 3-7 7-7s7 3 7 7c0 2 0 4-1 6"/></svg><b>Fingerprint</b></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M3 3l18 18"/></svg><b>Mic switch</b></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 8v8M21 8v8"/></svg><b>Silent alerts</b></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg><b>Panic wipe</b></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Tamper erase</b></div>
+        </div>
+      </div>
+
+      <!-- power and parts -->
+      <div class="fx-card dark ce-power">
+        <div class="ce-ring" style="--p:1"><div><b>48.7</b><span>days*</span></div></div>
+        <div class="vstack gap-2">
+          <h3 class="fx-h mb-0">One charge, seven weeks</h3>
+          <p class="fx-sub mb-0">Listening 2.4 h a day: 6.5 mA listening, 0.03 mA asleep, 800 mAh battery.</p>
+          <div class="ce-parts"><span>STM32U585</span><span>NXP SE050</span><span>3.3″ e-paper</span><span>4 × SPH0641 mics</span><span>DRV2700</span><span>Piezo horns</span><span>Nitinol petals</span><span>Ti + ceramic body</span></div>
+        </div>
+      </div>
+
+      <p class="fx-foot">* Calculated from the physics of sound in air and from datasheet currents, not measured. Cipher Echo is a concept; its chips are real, available parts.</p>
+    </div>
   </section>
 </main>
 
