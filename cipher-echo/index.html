@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/future.css?v=13">
 <link rel="stylesheet" href="css/device.css?v=29">
 <link rel="stylesheet" href="css/sounddrop.css?v=1">
-<link rel="stylesheet" href="css/battery-flip.css?v=3">
+<link rel="stylesheet" href="css/battery-flip.css?v=4">
 </head>
 <body>
 
@@ -79,27 +79,7 @@
 <section class="fx-specs dv-specs" aria-label="Cipher Echo in numbers">
   <div class="spec"><p class="spec-num mono">0</p><p class="spec-label">radios: no Wi-Fi, Bluetooth or cellular</p></div>
   <div class="spec"><p class="spec-num mono">13<small> mm</small></p><p class="spec-label">thin, 78 × 56 mm face</p></div>
-  <!-- battery card: tap to flip it over and see the maths (CSS only: a hidden checkbox and :has()) -->
-  <label class="spec spec-flip">
-    <input type="checkbox" class="flip-toggle" aria-label="Show how the 48.7 days is calculated">
-    <span class="flip-in">
-      <span class="flip-face flip-front">
-        <span class="spec-num mono">48.7<small> days</small></span>
-        <span class="spec-label">on one charge, listening 2.4 h / 24 h (calculated from datasheet currents)</span>
-        <span class="flip-hint mono">Tap to see the maths ↻</span>
-      </span>
-      <span class="flip-face flip-back">
-        <span class="flip-title mono">How 48.7 days is worked out</span>
-        <span class="flip-row"><span>Battery: 2 cells × 400 mAh</span><b class="mono">800 mAh</b></span>
-        <span class="flip-row"><span>Listening: 6.544 mA × 2.4 h</span><b class="mono">15.706 mAh</b></span>
-        <span class="flip-row"><span>Asleep: 0.03295 mA × 21.6 h</span><b class="mono">0.712 mAh</b></span>
-        <span class="flip-row"><span>Used each day</span><b class="mono">16.417 mAh</b></span>
-        <span class="flip-row flip-total"><span>800 ÷ 16.417</span><b class="mono">48.7 days</b></span>
-        <span class="flip-note">Currents from each part’s datasheet: see How long it lasts, below.</span>
-        <span class="flip-hint mono">Tap to flip back ↻</span>
-      </span>
-    </span>
-  </label>
+  <div class="spec"><p class="spec-num mono">48.7<small> days</small></p><p class="spec-label">on one charge, listening 2.4 h / 24 h (calculated from datasheet currents)</p></div>
   <div class="spec"><p class="spec-num mono">3.3<small>″</small></p><p class="spec-label">full-face touch e-paper with an on-screen keyboard</p></div>
 </section>
 
@@ -403,7 +383,7 @@
       <label for="duty" class="pc-label">Time spent listening: <b class="mono" id="duty-out">2.4 h / 24 h</b></label>
       <input type="range" id="duty" min="0.5" max="24" step="0.1" value="2.4" aria-valuetext="2.4 hours a day">
       <p class="pc-formula mono" id="duty-formula"></p>
-      <p class="pc-life"><span class="mono" id="life-out">48.7 days</span> on one charge</p>
+      <p class="pc-life"><span class="mono" id="life-out">29 days</span> on one charge</p>
     </div>
   </div>
 </section>
@@ -421,6 +401,7 @@
 <script src="js/device-steps.js?v=24"></script>
 <script src="js/device-range.js?v=26"></script>
 <script src="js/device-bloom.js?v=6"></script>
+<script src="js/battery-flip.js?v=1"></script>  <!-- battery result card flips to show the maths -->
 <script src="../layout-xray.js" defer></script>  <!-- press G: X-ray of the page layout -->
 </body>
 </html>

@@ -1,21 +1,17 @@
-/* ---------- battery card: flips over to show the maths (no JavaScript) ---------- */
-.spec-flip { display: block; position: relative; padding: 0; cursor: pointer; perspective: 1200px; }
-/* the invisible checkbox covers the whole card, so every click lands on it, wherever the card is tapped */
-.spec-flip .flip-toggle { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; }
-.flip-in { display: grid; pointer-events: none; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
-.flip-face { grid-area: 1 / 1; display: block; padding: 34px 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.flip-face > span { display: block; }
-.flip-back { transform: rotateY(180deg); background: var(--plate); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--rule); padding: 22px 18px; }
-.flip-toggle:checked + .flip-in { transform: rotateY(180deg); }
-.flip-toggle:focus-visible { opacity: 1; background: transparent; outline: 2px solid var(--signal); outline-offset: -4px; border-radius: 14px; }
-.flip-hint { margin-top: 12px; font-size: 12px; color: var(--signal); }
-.flip-title { font-size: 12px; letter-spacing: .06em; color: var(--brass); margin-bottom: 8px; }
-.flip-face > .flip-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; padding: 5px 0; border-bottom: 1px solid var(--rule-soft); font-size: 13px; color: var(--muted); }
-.flip-row b { color: var(--steel); font-weight: 600; white-space: nowrap; }
-.flip-face > .flip-total { border-bottom: 0; font-size: 14px; }
-.flip-total b { color: var(--brass); font-size: 16px; }
-.flip-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
-@media (prefers-reduced-motion: reduce) { .flip-in { transition: none; } }
-/* the moving light sweep across the numbers row is drawn on top of the cards: let clicks pass through it */
-.fx-specs::after { pointer-events: none; }
-.spec-flip { z-index: 2; }
+/* ---------- Battery result card (How long it lasts): tap to flip and see the maths ---------- */
+.bf-card { position: relative; display: block; width: 100%; margin: 4px 0 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
+.bf-in { display: grid; pointer-events: none; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+.bf-card[aria-pressed="true"] .bf-in { transform: rotateY(180deg); }
+.bf-face { grid-area: 1 / 1; display: block; padding: 18px 20px; border-radius: 12px; border: 1px solid var(--signal-line); background: var(--plate); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bf-front { display: flex; flex-direction: column; justify-content: center; }
+.bf-back { transform: rotateY(180deg); }
+.bf-front .pc-life { margin: 0; }
+.bf-hint { display: block; margin-top: 10px; font-size: 12.5px; color: var(--signal); }
+.bf-card:hover .bf-front { border-color: var(--signal); }
+.bf-card:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 12px; }
+.bf-title { display: block; margin-bottom: 8px; font-size: 12.5px; color: var(--signal); }
+.bf-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 6px 0; border-bottom: 1px solid var(--rule-soft); font-size: 14px; color: var(--steel-2); }
+.bf-row b { margin-left: auto; color: var(--steel); font-weight: 400; white-space: nowrap; }
+.bf-row.bf-total { border-bottom: 0; font-size: 15px; }
+.bf-row.bf-total b { color: var(--signal); font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .bf-in { transition: none; } }
