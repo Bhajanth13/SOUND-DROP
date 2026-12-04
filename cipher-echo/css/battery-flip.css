@@ -1,0 +1,17 @@
+/* ---------- battery card: flips over to show the maths (no JavaScript) ---------- */
+.spec-flip { display: block; padding: 0; cursor: pointer; perspective: 1200px; }
+.spec-flip .flip-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.flip-in { display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+.flip-face { grid-area: 1 / 1; display: block; padding: 34px 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-face > span { display: block; }
+.flip-back { transform: rotateY(180deg); background: var(--plate); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--rule); padding: 22px 18px; }
+.spec-flip:has(.flip-toggle:checked) .flip-in { transform: rotateY(180deg); }
+.spec-flip:has(.flip-toggle:focus-visible) { outline: 2px solid var(--signal); outline-offset: -4px; border-radius: 14px; }
+.flip-hint { margin-top: 12px; font-size: 12px; color: var(--signal); }
+.flip-title { font-size: 12px; letter-spacing: .06em; color: var(--brass); margin-bottom: 8px; }
+.flip-face > .flip-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; padding: 5px 0; border-bottom: 1px solid var(--rule-soft); font-size: 13px; color: var(--muted); }
+.flip-row b { color: var(--steel); font-weight: 600; white-space: nowrap; }
+.flip-face > .flip-total { border-bottom: 0; font-size: 14px; }
+.flip-total b { color: var(--brass); font-size: 16px; }
+.flip-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .flip-in { transition: none; } }
