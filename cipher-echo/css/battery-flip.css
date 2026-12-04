@@ -1,7 +1,8 @@
 /* ---------- battery card: flips over to show the maths (no JavaScript) ---------- */
-.spec-flip { display: block; padding: 0; cursor: pointer; perspective: 1200px; }
-.spec-flip .flip-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.flip-in { display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+.spec-flip { display: block; position: relative; padding: 0; cursor: pointer; perspective: 1200px; }
+/* the invisible checkbox covers the whole card, so every click lands on it, wherever the card is tapped */
+.spec-flip .flip-toggle { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.flip-in { display: grid; pointer-events: none; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
 .flip-face { grid-area: 1 / 1; display: block; padding: 34px 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip-face > span { display: block; }
 .flip-back { transform: rotateY(180deg); background: var(--plate); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--rule); padding: 22px 18px; }
@@ -15,3 +16,6 @@
 .flip-total b { color: var(--brass); font-size: 16px; }
 .flip-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 @media (prefers-reduced-motion: reduce) { .flip-in { transition: none; } }
+/* the moving light sweep across the numbers row is drawn on top of the cards: let clicks pass through it */
+.fx-specs::after { pointer-events: none; }
+.spec-flip { z-index: 2; }
